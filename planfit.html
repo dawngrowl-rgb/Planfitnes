@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0d0d0f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="PlanFit">
+<title>PlanFit — Manuel</title>
+
+<script>
+const manifestData = {
+  name: "PlanFit — Manuel",
+  short_name: "PlanFit",
+  description: "Tu plan fitness de 13 semanas hacia el 3 de septiembre",
+  start_url: ".",
+  display: "standalone",
+  background_color: "#0d0d0f",
+  theme_color: "#0d0d0f",
+  orientation: "portrait",
+  icons: [
+    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%230d0d0f'/%3E%3Ctext x='96' y='130' font-size='110' text-anchor='middle'%3E💪%3C/text%3E%3C/svg%3E", sizes: "192x192", type: "image/svg+xml" },
+    { src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%230d0d0f'/%3E%3Ctext x='256' y='350' font-size='300' text-anchor='middle'%3E💪%3C/text%3E%3C/svg%3E", sizes: "512x512", type: "image/svg+xml" }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifestData)], {type: 'application/json'});
+const manifestURL = URL.createObjectURL(blob);
+document.write('<link rel="manifest" href="' + manifestURL + '">');
+</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #0d0d0f;
+  --surface: #161619;
+  --surface2: #1e1e23;
+  --border: #2a2a32;
+  --accent: #e8ff4a;
+  --accent2: #ff6b35;
+  --accent3: #4af0ff;
+  --text: #f0f0f0;
+  --muted: #6b6b7a;
+  --green: #4af08a;
+  --fuerza: #e8ff4a;
+  --cardio: #4af0ff;
+  --libre: #ff6b35;
+  --estudia: #a855f7;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { height:100%; overflow:hidden; }
+body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; display: flex; flex-direction: column; }
+
+.topbar {
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  padding: calc(var(--safe-top) + 12px) 20px 12px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0; z-index: 100;
+}
+.topbar-title { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 2px; color: var(--text); }
+.topbar-title span { color: var(--accent); }
+.topbar-days { font-size: 12px; color: var(--muted); text-align: right; line-height: 1.4; }
+.topbar-days strong { color: var(--accent); font-size: 14px; }
+
+.page { display: none; flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px 16px calc(var(--safe-bottom) + 80px); }
+.page.active { display: block; }
+
+.bottom-nav { display: flex; background: var(--surface); border-top: 1px solid var(--border); padding-bottom: var(--safe-bottom); flex-shrink: 0; z-index: 100; }
+.nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 0 8px; cursor: pointer; border: none; background: none; color: var(--muted); font-size: 10px; font-family: 'DM Sans', sans-serif; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; gap: 4px; transition: color 0.2s; }
+.nav-btn.active { color: var(--accent); }
+.nav-icon { font-size: 22px; line-height: 1; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.card-title { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1.5px; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.section-header { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 2px; color: var(--text); margin: 20px 0 12px; display: flex; align-items: center; gap: 10px; }
+.section-header::after { content:''; flex:1; height:1px; background:var(--border); }
+
+.today-card { background: linear-gradient(135deg, rgba(232,255,74,0.12) 0%, rgba(255,107,53,0.08) 100%); border: 1px solid rgba(232,255,74,0.3); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+.today-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.today-day { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 2px; color: var(--text); line-height: 1; }
+.today-activity { margin-top: 10px; font-size: 14px; color: var(--text); font-weight: 500; display: flex; align-items: center; gap: 8px; }
+.today-phase { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+.stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.stat-mini { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 10px; text-align: center; }
+.stat-mini-val { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--accent); line-height: 1; }
+.stat-mini-val.green { color: var(--green); }
+.stat-mini-val.orange { color: var(--accent2); }
+.stat-mini-label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+
+.progress-bar-wrap { background: var(--surface2); border-radius: 4px; height: 6px; overflow: hidden; margin-top: 8px; }
+.progress-bar-fill { height: 100%; background: var(--accent); border-radius: 4px; transition: width 0.6s ease; }
+
+.done-btn { width: 100%; padding: 16px; border-radius: 12px; border: 2px solid var(--accent); background: transparent; color: var(--accent); font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; cursor: pointer; transition: all 0.2s; margin-top: 4px; }
+.done-btn.completed { background: var(--accent); color: #0d0d0f; }
+.done-btn:active { transform: scale(0.97); }
+
+.phase-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none; }
+.phase-tabs::-webkit-scrollbar { display: none; }
+.phase-tab { flex-shrink: 0; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; white-space: nowrap; }
+.phase-tab.active { background: var(--accent); color: #0d0d0f; border-color: var(--accent); }
+.rutina-panel { display: none; }
+.rutina-panel.active { display: block; }
+
+.rutina-desc { background: var(--surface2); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.rutina-desc strong { color: var(--accent); }
+
+.exercise-list { display: flex; flex-direction: column; gap: 8px; }
+.exercise-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; transition: all 0.2s; }
+.exercise-item.done { border-color: var(--green); background: rgba(74,240,138,0.06); }
+.exercise-item:active { transform: scale(0.98); }
+.ex-info { flex: 1; }
+.ex-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.ex-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.ex-badge { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; margin-left: 10px; }
+.ex-badge.fuerza { background: rgba(232,255,74,0.15); color: var(--fuerza); }
+.ex-badge.cardio { background: rgba(74,240,255,0.15); color: var(--cardio); }
+.ex-badge.core { background: rgba(255,107,53,0.15); color: var(--libre); }
+.ex-check { font-size: 20px; margin-left: 8px; flex-shrink: 0; }
+
+.weight-input-row { display: flex; gap: 10px; align-items: flex-end; margin-bottom: 16px; }
+.weight-input-wrap { flex: 1; }
+.weight-input-wrap label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+.weight-input { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-size: 18px; font-weight: 600; font-family: 'DM Sans', sans-serif; text-align: center; -moz-appearance: textfield; }
+.weight-input::-webkit-inner-spin-button, .weight-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+.weight-input:focus { outline: none; border-color: var(--accent); }
+.save-btn { padding: 14px 20px; border-radius: 10px; border: none; background: var(--accent); color: #0d0d0f; font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px; cursor: pointer; flex-shrink: 0; transition: opacity 0.2s; }
+.save-btn:active { opacity: 0.8; }
+
+.weight-history { display: flex; flex-direction: column; gap: 8px; }
+.weight-entry { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
+.weight-entry-date { font-size: 13px; color: var(--muted); }
+.weight-entry-kg { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--accent); }
+.weight-entry-diff { font-size: 12px; font-weight: 600; }
+.weight-entry-diff.down { color: var(--green); }
+.weight-entry-diff.up { color: var(--accent2); }
+
+.weight-chart { width: 100%; height: 160px; position: relative; margin: 16px 0; }
+.weight-chart canvas { width: 100% !important; height: 100% !important; }
+
+.milestone-row { display: grid; grid-template-columns: repeat(2,1fr); gap: 8px; margin-top: 4px; }
+.milestone { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; }
+.milestone-week { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.milestone-kg { font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--accent); }
+.milestone-kg.target { color: var(--accent2); }
+.milestone-diff { font-size: 11px; color: var(--green); margin-top: 2px; }
+
+.day-selector { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; scrollbar-width: none; }
+.day-selector::-webkit-scrollbar { display: none; }
+.day-chip { flex-shrink: 0; padding: 8px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif; }
+.day-chip.active { background: var(--accent); color: #0d0d0f; border-color: var(--accent); }
+
+.schedule-list { display: flex; flex-direction: column; gap: 0; }
+.schedule-item { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.schedule-item:last-child { border-bottom: none; }
+.schedule-time { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--accent); width: 60px; flex-shrink: 0; letter-spacing: 0.5px; }
+.schedule-text { font-size: 13px; color: var(--text); line-height: 1.5; padding-top: 2px; }
+.schedule-item.exercise .schedule-text { color: var(--cardio); font-weight: 600; }
+.schedule-item.sleep .schedule-text { color: var(--estudia); font-weight: 600; }
+.schedule-panel { display: none; }
+.schedule-panel.active { display: block; }
+
+/* Nota de horario nocturno */
+.sleep-note { background: rgba(168,85,247,0.08); border: 1px solid rgba(168,85,247,0.25); border-radius: 10px; padding: 10px 14px; margin-bottom: 14px; font-size: 12px; color: var(--estudia); line-height: 1.6; }
+
+.cal-week-row { display: grid; grid-template-columns: 38px repeat(7,1fr); gap: 3px; margin-bottom: 3px; }
+.cal-day-header { text-align: center; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); padding: 4px 0; font-weight: 600; }
+.cal-week-num { display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 16px; color: var(--border); }
+.cal-day { border-radius: 5px; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 7px; text-align: center; font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; line-height: 1.2; }
+.cal-day-num { font-size: 8px; font-weight: 700; opacity: 0.5; }
+.cal-day-icon { font-size: 14px; line-height: 1; }
+.cal-type-fuerza { background: rgba(232,255,74,0.08); border: 1px solid rgba(232,255,74,0.2); color: var(--fuerza); }
+.cal-type-cardio { background: rgba(74,240,255,0.08); border: 1px solid rgba(74,240,255,0.2); color: var(--cardio); }
+.cal-type-libre { background: rgba(255,107,53,0.08); border: 1px solid rgba(255,107,53,0.2); color: var(--libre); }
+.cal-type-descanso { background: rgba(58,58,69,0.4); border: 1px solid var(--border); color: var(--muted); }
+.cal-type-estudia { background: rgba(168,85,247,0.08); border: 1px solid rgba(168,85,247,0.2); color: var(--estudia); }
+.cal-type-ef { background: linear-gradient(135deg, rgba(168,85,247,0.1),rgba(232,255,74,0.1)); border: 1px solid rgba(232,255,74,0.25); color: var(--fuerza); }
+.cal-type-ec { background: linear-gradient(135deg, rgba(168,85,247,0.1),rgba(74,240,255,0.1)); border: 1px solid rgba(74,240,255,0.25); color: var(--cardio); }
+.cal-type-meta { background: linear-gradient(135deg,rgba(232,255,74,0.2),rgba(255,107,53,0.2)); border: 2px solid var(--accent); color: var(--accent); }
+.cal-done-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.phase-separator { text-align: center; margin: 12px 0 8px; position: relative; }
+.phase-separator::before { content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:var(--border); }
+.phase-badge { position:relative; display:inline-block; background:var(--surface2); border:1px solid var(--border); padding:4px 14px; border-radius:20px; font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--accent2); font-weight:600; }
+
+.notif-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
+.notif-row:last-child { border-bottom: none; }
+.notif-label { font-size: 14px; color: var(--text); font-weight: 500; }
+.notif-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.toggle { width: 48px; height: 26px; border-radius: 13px; background: var(--border); position: relative; cursor: pointer; transition: background 0.3s; flex-shrink: 0; border: none; }
+.toggle.on { background: var(--accent); }
+.toggle::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: white; transition: transform 0.3s; }
+.toggle.on::after { transform: translateX(22px); }
+
+.notif-request-btn { width: 100%; padding: 16px; border-radius: 12px; border: 1px solid var(--accent); background: transparent; color: var(--accent); font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 2px; cursor: pointer; margin-top: 16px; transition: all 0.2s; }
+.notif-request-btn:active { background: rgba(232,255,74,0.1); }
+.notif-status { text-align: center; padding: 12px; border-radius: 10px; font-size: 13px; margin-bottom: 12px; }
+.notif-status.granted { background: rgba(74,240,138,0.1); color: var(--green); border: 1px solid rgba(74,240,138,0.3); }
+.notif-status.denied { background: rgba(255,107,53,0.1); color: var(--libre); border: 1px solid rgba(255,107,53,0.3); }
+.notif-status.default { background: rgba(232,255,74,0.05); color: var(--muted); border: 1px solid var(--border); }
+
+.toast { position: fixed; bottom: calc(var(--safe-bottom) + 85px); left: 50%; transform: translateX(-50%) translateY(20px); background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 20px; font-size: 13px; color: var(--text); opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap; z-index: 999; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.install-banner { background: rgba(232,255,74,0.08); border: 1px solid rgba(232,255,74,0.3); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; display: flex; gap: 12px; align-items: center; }
+.install-banner-icon { font-size: 28px; flex-shrink: 0; }
+.install-banner-text { flex: 1; font-size: 13px; color: var(--text); line-height: 1.5; }
+.install-banner-text strong { color: var(--accent); }
+.install-btn { padding: 10px 16px; border-radius: 8px; border: none; background: var(--accent); color: #0d0d0f; font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 1px; cursor: pointer; flex-shrink: 0; }
+
+/* Guía de instalación */
+.install-guide { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 12px; }
+.install-guide-title { font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 10px; }
+.install-step { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--muted); line-height: 1.5; }
+.install-step:last-child { border-bottom: none; }
+.install-step-num { font-family: 'Bebas Neue', sans-serif; font-size: 18px; color: var(--accent2); flex-shrink: 0; width: 20px; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title">PLAN<span>FIT</span></div>
+  <div class="topbar-days">
+    <strong id="days-left">—</strong><br>días para la meta
+  </div>
+</div>
+
+<!-- ① HOME -->
+<div class="page active" id="page-home">
+
+  <div id="install-banner" class="install-banner" style="display:none">
+    <div class="install-banner-icon">📲</div>
+    <div>
+      <div class="install-banner-text"><strong>Instalá PlanFit como app</strong><br>Funciona sin internet y queda en tu pantalla de inicio.</div>
+      <button class="install-btn" id="install-btn" style="margin-top:8px">INSTALAR</button>
+    </div>
+  </div>
+
+  <div class="today-card" id="today-card">
+    <div class="today-label">Hoy</div>
+    <div class="today-day" id="today-day-name">—</div>
+    <div class="today-activity"><span id="today-icon">⏳</span> <span id="today-text">Cargando...</span></div>
+    <div class="today-phase" id="today-phase"></div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-mini"><div class="stat-mini-val" id="stat-semana">—</div><div class="stat-mini-label">Semana</div></div>
+    <div class="stat-mini"><div class="stat-mini-val green" id="stat-sesiones">—</div><div class="stat-mini-label">Sesiones</div></div>
+    <div class="stat-mini"><div class="stat-mini-val orange" id="stat-peso-actual">—</div><div class="stat-mini-label">kg actuales</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📈 Progreso del plan</div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px">
+      <span>Semana <span id="prog-week">1</span> de 13</span>
+      <span id="prog-pct">0%</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar" style="width:0%"></div></div>
+  </div>
+
+  <div class="card" id="workout-today-card" style="display:none">
+    <div class="card-title">💪 Entrenamiento de hoy</div>
+    <div id="workout-today-summary" style="font-size:13px;color:var(--muted);margin-bottom:12px"></div>
+    <button class="done-btn" id="done-btn" onclick="toggleDone()">MARCAR COMO COMPLETADO</button>
+  </div>
+
+  <div class="section-header">Tips del día</div>
+  <div class="card">
+    <div style="font-size:22px;margin-bottom:8px" id="tip-icon">💧</div>
+    <div style="font-size:14px;font-weight:600;color:var(--accent);margin-bottom:4px" id="tip-title">Hidratación</div>
+    <div style="font-size:13px;color:var(--muted);line-height:1.6" id="tip-body">Tomá 2–3 litros de agua hoy. Empezá con agua con limón en ayunas a las 5:47am.</div>
+  </div>
+
+  <!-- Guía de instalación manual (siempre visible) -->
+  <div class="section-header">Instalá la app</div>
+  <div class="install-guide">
+    <div class="install-guide-title">📱 En iPhone (Safari)</div>
+    <div class="install-step"><div class="install-step-num">1</div><div>Abrí este archivo en <strong style="color:var(--text)">Safari</strong> (no Chrome)</div></div>
+    <div class="install-step"><div class="install-step-num">2</div><div>Tocá el botón de compartir <strong style="color:var(--text)">⬆️</strong> en la barra inferior</div></div>
+    <div class="install-step"><div class="install-step-num">3</div><div>Elegí <strong style="color:var(--text)">"Añadir a pantalla de inicio"</strong></div></div>
+    <div class="install-step"><div class="install-step-num">4</div><div>Tocá <strong style="color:var(--text)">Añadir</strong> — ¡listo, ya es una app!</div></div>
+  </div>
+  <div class="install-guide" style="margin-top:8px">
+    <div class="install-guide-title">🤖 En Android (Chrome)</div>
+    <div class="install-step"><div class="install-step-num">1</div><div>Abrí este archivo en <strong style="color:var(--text)">Chrome</strong></div></div>
+    <div class="install-step"><div class="install-step-num">2</div><div>Tocá el menú <strong style="color:var(--text)">⋮</strong> (tres puntos arriba a la derecha)</div></div>
+    <div class="install-step"><div class="install-step-num">3</div><div>Elegí <strong style="color:var(--text)">"Añadir a pantalla de inicio"</strong></div></div>
+    <div class="install-step"><div class="install-step-num">4</div><div>Confirmá — ¡ya aparece como app!</div></div>
+  </div>
+</div>
+
+<!-- ② RUTINA -->
+<div class="page" id="page-rutina">
+  <div class="section-header">Rutina de Ejercicios</div>
+  <div class="phase-tabs">
+    <button class="phase-tab active" onclick="showRutina('fase1',this)">Fase 1</button>
+    <button class="phase-tab" onclick="showRutina('fase2',this)">Fase 2</button>
+    <button class="phase-tab" onclick="showRutina('fase3',this)">Fase 3</button>
+    <button class="phase-tab" onclick="showRutina('fase4',this)">Fase 4</button>
+    <button class="phase-tab" onclick="showRutina('cardio',this)">Cardio Mar</button>
+  </div>
+
+  <div class="rutina-panel active" id="rutina-fase1">
+    <div class="rutina-desc"><strong>Fase 1 — Adaptación · Sem 1–2 · 30 min · Lun, Mié, Vie</strong><br>Tu cuerpo se adapta. No te exijas al máximo. 60 seg de descanso entre series. Tocá cada ejercicio para marcarlo ✓</div>
+    <div class="exercise-list" id="list-fase1"></div>
+  </div>
+  <div class="rutina-panel" id="rutina-fase2">
+    <div class="rutina-desc"><strong>Fase 2 — Progresión · Sem 3–7 · 40 min · 5 días/semana</strong><br>Más ejercicios, más series. 45–60 seg de descanso. Empezarás a notar cambios.</div>
+    <div class="exercise-list" id="list-fase2"></div>
+  </div>
+  <div class="rutina-panel" id="rutina-fase3">
+    <div class="rutina-desc"><strong>Fase 3 — Intensificación · Sem 8–11 · 40–45 min · 5 días</strong><br>Circuitos: hacé todos seguidos, descansá 90 seg, repetí. 30–40 seg entre ejercicios.</div>
+    <div class="exercise-list" id="list-fase3"></div>
+  </div>
+  <div class="rutina-panel" id="rutina-fase4">
+    <div class="rutina-desc"><strong>Fase 4 — Definición Final · Sem 12–13 · 45 min · 5 días</strong><br>Últimas semanas. Menos descanso (25–30 seg), más reps. Llegás al 3 de septiembre 🔥</div>
+    <div class="exercise-list" id="list-fase4"></div>
+  </div>
+  <div class="rutina-panel" id="rutina-cardio">
+    <div class="rutina-desc"><strong>Cardio Martes · 35–40 min · Post llegada 2:15pm</strong><br>Llegaste de estudiar, el cardio es suave. Elegí una opción según cómo te sentís.</div>
+    <div class="exercise-list" id="list-cardio"></div>
+  </div>
+</div>
+
+<!-- ③ PESO -->
+<div class="page" id="page-peso">
+  <div class="section-header">Seguimiento de Peso</div>
+  <div class="card">
+    <div class="card-title">⚖️ Registrar peso</div>
+    <div class="weight-input-row">
+      <div class="weight-input-wrap">
+        <label>Peso en kg</label>
+        <input type="number" class="weight-input" id="weight-input" step="0.1" min="50" max="150" placeholder="87.6">
+      </div>
+      <button class="save-btn" onclick="saveWeight()">GUARDAR</button>
+    </div>
+    <div style="font-size:11px;color:var(--muted)">📌 Pesate cada viernes en ayunas antes del ejercicio</div>
+  </div>
+  <div class="card">
+    <div class="card-title">📊 Gráfico de progreso</div>
+    <canvas id="weight-chart" class="weight-chart"></canvas>
+  </div>
+  <div class="section-header">Hitos esperados</div>
+  <div class="milestone-row">
+    <div class="milestone"><div class="milestone-week">Inicio</div><div class="milestone-kg">87.6</div><div class="milestone-diff">kg</div></div>
+    <div class="milestone"><div class="milestone-week">Semana 4</div><div class="milestone-kg">84–85</div><div class="milestone-diff">↓ ~3 kg</div></div>
+    <div class="milestone"><div class="milestone-week">Semana 8</div><div class="milestone-kg">81–82</div><div class="milestone-diff">↓ ~6 kg</div></div>
+    <div class="milestone"><div class="milestone-week">3 Sep 🎯</div><div class="milestone-kg target">77–79</div><div class="milestone-diff">↓ ~9–10 kg</div></div>
+  </div>
+  <div class="section-header">Historial</div>
+  <div id="weight-history-list"><div style="color:var(--muted);font-size:13px;padding:12px 0">Aún no hay registros. ¡Pesate y guardá tu primer dato!</div></div>
+</div>
+
+<!-- ④ HORARIO -->
+<div class="page" id="page-horario">
+  <div class="section-header">Horario Diario</div>
+  <div class="day-selector">
+    <button class="day-chip active" onclick="showDay('lun',this)">Lunes</button>
+    <button class="day-chip" onclick="showDay('mar',this)">Martes</button>
+    <button class="day-chip" onclick="showDay('mie',this)">Miérc</button>
+    <button class="day-chip" onclick="showDay('jue',this)">Jueves</button>
+    <button class="day-chip" onclick="showDay('vie',this)">Viernes</button>
+    <button class="day-chip" onclick="showDay('sab',this)">Sábado</button>
+    <button class="day-chip" onclick="showDay('dom',this)">Domingo</button>
+  </div>
+
+  <div class="card">
+
+    <!-- LUNES — duerme 9:47pm -->
+    <div class="schedule-panel active" id="sch-lun">
+      <div class="schedule-list">
+        <div class="schedule-item"><div class="schedule-time">5:47</div><div class="schedule-text">⏰ Despertar + vaso de agua con limón</div></div>
+        <div class="schedule-item"><div class="schedule-time">5:55</div><div class="schedule-text">🍌 Desayuno ligero pre-ejercicio (fruta + café)</div></div>
+        <div class="schedule-item exercise"><div class="schedule-time">6:10</div><div class="schedule-text">💪 Rutina de fuerza + cardio (30–40 min)</div></div>
+        <div class="schedule-item"><div class="schedule-time">6:50</div><div class="schedule-text">🚿 Ducha y preparación</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">🎓 Salís a estudiar</div></div>
+        <div class="schedule-item"><div class="schedule-time">11:30</div><div class="schedule-text">🏠 Llegás a casa</div></div>
+        <div class="schedule-item"><div class="schedule-time">12:00</div><div class="schedule-text">🍽️ Almuerzo completo</div></div>
+        <div class="schedule-item"><div class="schedule-time">3:30</div><div class="schedule-text">🍎 Merienda (yogur + almendras)</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">🌙 Cena</div></div>
+        <div class="schedule-item"><div class="schedule-time">9:00</div><div class="schedule-text">📵 Sin pantallas — estiramientos 10 min</div></div>
+        <div class="schedule-item sleep"><div class="schedule-time">9:47</div><div class="schedule-text">😴 Dormir (8 h exactas hasta las 5:47)</div></div>
+      </div>
+    </div>
+
+    <!-- MARTES — se levanta 5:47am, duerme 11pm → despierta miércoles 7am -->
+    <div class="schedule-panel" id="sch-mar">
+      <div class="sleep-note">🌙 El martes dormís a las 11pm y te despertás el miércoles a las 7:00am</div>
+      <div class="schedule-list">
+        <div class="schedule-item"><div class="schedule-time">5:47</div><div class="schedule-text">⏰ Despertar + agua con limón</div></div>
+        <div class="schedule-item"><div class="schedule-time">5:55</div><div class="schedule-text">🍌 Desayuno ligero pre-ejercicio (fruta + café)</div></div>
+        <div class="schedule-item exercise"><div class="schedule-time">6:10</div><div class="schedule-text">💪 Rutina de fuerza + cardio (30–40 min)</div></div>
+        <div class="schedule-item"><div class="schedule-time">6:50</div><div class="schedule-text">🚿 Ducha y preparación</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">🎓 Salís a estudiar</div></div>
+        <div class="schedule-item"><div class="schedule-time">11:30</div><div class="schedule-text">🏠 Llegás a casa</div></div>
+        <div class="schedule-item"><div class="schedule-time">12:00</div><div class="schedule-text">🍽️ Almuerzo completo</div></div>
+        <div class="schedule-item"><div class="schedule-time">3:30</div><div class="schedule-text">🍎 Merienda (yogur + almendras)</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">🌙 Cena</div></div>
+        <div class="schedule-item"><div class="schedule-time">9:00</div><div class="schedule-text">📵 Sin pantallas — estiramientos 10 min</div></div>
+        <div class="schedule-item sleep"><div class="schedule-time">11:00</div><div class="schedule-text">😴 Dormir (8 h hasta las 7:00am del miércoles)</div></div>
+      </div>
+    </div>
+
+    <!-- MIÉRCOLES — duerme 9:47pm -->
+    <!-- MIÉRCOLES — despierta 7am (viene de dormir 11pm el martes), duerme 9:47pm → jueves 5:47am -->
+    <div class="schedule-panel" id="sch-mie">
+      <div class="sleep-note">🌙 El miércoles te despertás a las 7:00am (8 h desde las 11pm del martes)</div>
+      <div class="schedule-list">
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">⏰ Despertar + agua con limón</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:15</div><div class="schedule-text">🍌 Desayuno ligero pre-ejercicio</div></div>
+        <div class="schedule-item exercise"><div class="schedule-time">7:30</div><div class="schedule-text">💪 Rutina de fuerza + cardio (40 min)</div></div>
+        <div class="schedule-item"><div class="schedule-time">8:15</div><div class="schedule-text">🚿 Ducha</div></div>
+        <div class="schedule-item"><div class="schedule-time">12:30</div><div class="schedule-text">🍽️ Almuerzo</div></div>
+        <div class="schedule-item"><div class="schedule-time">3:30</div><div class="schedule-text">🍎 Merienda</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">🌙 Cena</div></div>
+        <div class="schedule-item"><div class="schedule-time">9:00</div><div class="schedule-text">📵 Sin pantallas</div></div>
+        <div class="schedule-item sleep"><div class="schedule-time">9:47</div><div class="schedule-text">😴 Dormir (8 h hasta las 5:47 del jueves)</div></div>
+      </div>
+    </div>
+
+    <!-- JUEVES — se levanta 5:47am, duerme 11pm → despierta viernes 7am -->
+    <div class="schedule-panel" id="sch-jue">
+      <div class="sleep-note">🌙 El jueves dormís a las 11pm y te despertás el viernes a las 7:00am</div>
+      <div class="schedule-list">
+        <div class="schedule-item"><div class="schedule-time">5:47</div><div class="schedule-text">⏰ Despertar + agua con limón</div></div>
+        <div class="schedule-item"><div class="schedule-time">5:55</div><div class="schedule-text">🍌 Desayuno ligero pre-ejercicio (fruta + café)</div></div>
+        <div class="schedule-item exercise"><div class="schedule-time">6:10</div><div class="schedule-text">💪 Rutina de fuerza + cardio (30–40 min)</div></div>
+        <div class="schedule-item"><div class="schedule-time">6:50</div><div class="schedule-text">🚿 Ducha y preparación</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">🎓 Salís a estudiar</div></div>
+        <div class="schedule-item"><div class="schedule-time">11:30</div><div class="schedule-text">🏠 Llegás a casa</div></div>
+        <div class="schedule-item"><div class="schedule-time">12:00</div><div class="schedule-text">🍽️ Almuerzo completo</div></div>
+        <div class="schedule-item"><div class="schedule-time">3:30</div><div class="schedule-text">🍎 Merienda (yogur + almendras)</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">🌙 Cena</div></div>
+        <div class="schedule-item"><div class="schedule-time">9:00</div><div class="schedule-text">📵 Sin pantallas — estiramientos 10 min</div></div>
+        <div class="schedule-item sleep"><div class="schedule-time">11:00</div><div class="schedule-text">😴 Dormir (8 h hasta las 7:00am del viernes)</div></div>
+      </div>
+    </div>
+
+    <!-- VIERNES — duerme 11pm → despierta 7am -->
+    <div class="schedule-panel" id="sch-vie">
+      <div class="sleep-note">🌙 Los viernes dormís hasta aprox. las 7:00am (8 h desde las 11pm)</div>
+      <div class="schedule-list">
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">⏰ Despertar + agua con limón</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:15</div><div class="schedule-text">🍌 Desayuno ligero pre-ejercicio — ¡pesate hoy antes!</div></div>
+        <div class="schedule-item exercise"><div class="schedule-time">7:30</div><div class="schedule-text">💪 Rutina fuerza + cardio (40 min)</div></div>
+        <div class="schedule-item"><div class="schedule-time">8:15</div><div class="schedule-text">🚿 Ducha</div></div>
+        <div class="schedule-item"><div class="schedule-time">12:30</div><div class="schedule-text">🍽️ Almuerzo</div></div>
+        <div class="schedule-item"><div class="schedule-time">3:30</div><div class="schedule-text">🍎 Merienda</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:30</div><div class="schedule-text">🌙 Cena</div></div>
+        <div class="schedule-item"><div class="schedule-time">10:00</div><div class="schedule-text">📵 Sin pantallas</div></div>
+        <div class="schedule-item sleep"><div class="schedule-time">11:00</div><div class="schedule-text">😴 Dormir (8 h hasta las 7:00am)</div></div>
+      </div>
+    </div>
+
+    <!-- SÁBADO -->
+    <div class="schedule-panel" id="sch-sab">
+      <div class="schedule-list">
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">⏰ Despertar (mantené el horario del fin de semana)</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:15</div><div class="schedule-text">🍳 Desayuno tranquilo</div></div>
+        <div class="schedule-item exercise"><div class="schedule-time">9:30</div><div class="schedule-text">🚶 Actividad libre 45–60 min (caminata, bici, fútbol)</div></div>
+        <div class="schedule-item"><div class="schedule-time">1:00</div><div class="schedule-text">🍽️ Almuerzo</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">🌙 Cena</div></div>
+        <div class="schedule-item"><div class="schedule-time">9:30</div><div class="schedule-text">📵 Sin pantallas</div></div>
+        <div class="schedule-item sleep"><div class="schedule-time">10:17</div><div class="schedule-text">😴 Dormir</div></div>
+      </div>
+    </div>
+
+    <!-- DOMINGO -->
+    <div class="schedule-panel" id="sch-dom">
+      <div class="schedule-list">
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">⏰ Despertar (aunque sea domingo)</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:15</div><div class="schedule-text">🍳 Desayuno tranquilo</div></div>
+        <div class="schedule-item"><div class="schedule-time">1:00</div><div class="schedule-text">🍽️ Almuerzo</div></div>
+        <div class="schedule-item"><div class="schedule-time">7:00</div><div class="schedule-text">🌙 Cena</div></div>
+        <div class="schedule-item"><div class="schedule-time">9:00</div><div class="schedule-text">📵 Sin pantallas — preparate para la semana</div></div>
+        <div class="schedule-item sleep"><div class="schedule-time">9:47</div><div class="schedule-text">😴 Dormir (mañana es lunes — volvés a las 5:47)</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="section-header">Calendario</div>
+  <div id="mini-calendar"></div>
+</div>
+
+<!-- ⑤ NOTIFICACIONES -->
+<div class="page" id="page-notif">
+  <div class="section-header">Notificaciones</div>
+  <div id="notif-status-bar" class="notif-status default">Estado: verificando permisos...</div>
+
+  <div class="card">
+    <div class="card-title">⏰ Recordatorios diarios</div>
+    <div id="notif-list">
+      <div class="notif-row">
+        <div><div class="notif-label">Despertar (Lun/Mié)</div><div class="notif-sub">5:47 AM · Lunes y Miércoles</div></div>
+        <button class="toggle on" id="tog-wakeup" onclick="toggleNotif('wakeup',this)"></button>
+      </div>
+      <div class="notif-row">
+        <div><div class="notif-label">Despertar (Mar/Jue/Vie)</div><div class="notif-sub">7:00 AM · Martes, Jueves y Viernes</div></div>
+        <button class="toggle on" id="tog-wakeup2" onclick="toggleNotif('wakeup2',this)"></button>
+      </div>
+      <div class="notif-row">
+        <div><div class="notif-label">Ejercicio (Lun/Mié)</div><div class="notif-sub">6:10 AM · Lunes y Miércoles</div></div>
+        <button class="toggle on" id="tog-ejercicio" onclick="toggleNotif('ejercicio',this)"></button>
+      </div>
+      <div class="notif-row">
+        <div><div class="notif-label">Ejercicio (Jue/Vie)</div><div class="notif-sub">7:30 AM · Jueves y Viernes</div></div>
+        <button class="toggle on" id="tog-ejercicio2" onclick="toggleNotif('ejercicio2',this)"></button>
+      </div>
+      <div class="notif-row">
+        <div><div class="notif-label">Cardio Martes</div><div class="notif-sub">4:00 PM · Solo martes</div></div>
+        <button class="toggle on" id="tog-cardio" onclick="toggleNotif('cardio',this)"></button>
+      </div>
+      <div class="notif-row">
+        <div><div class="notif-label">Cena</div><div class="notif-sub">7:00 PM · Todos los días</div></div>
+        <button class="toggle" id="tog-cena" onclick="toggleNotif('cena',this)"></button>
+      </div>
+      <div class="notif-row">
+        <div><div class="notif-label">Sin pantallas (Lun/Mié/Dom)</div><div class="notif-sub">9:00 PM</div></div>
+        <button class="toggle on" id="tog-pantallas" onclick="toggleNotif('pantallas',this)"></button>
+      </div>
+      <div class="notif-row">
+        <div><div class="notif-label">Sin pantallas (Mar/Jue/Vie)</div><div class="notif-sub">10:00 PM</div></div>
+        <button class="toggle on" id="tog-pantallas2" onclick="toggleNotif('pantallas2',this)"></button>
+      </div>
+      <div class="notif-row">
+        <div><div class="notif-label">Dormir (Lun/Mié)</div><div class="notif-sub">9:47 PM</div></div>
+        <button class="toggle on" id="tog-sleep" onclick="toggleNotif('sleep',this)"></button>
+      </div>
+      <div class="notif-row">
+        <div><div class="notif-label">Dormir (Mar/Jue/Vie)</div><div class="notif-sub">11:00 PM</div></div>
+        <button class="toggle on" id="tog-sleep2" onclick="toggleNotif('sleep2',this)"></button>
+      </div>
+      <div class="notif-row">
+        <div><div class="notif-label">Pesarse (viernes)</div><div class="notif-sub">Viernes 7:10 AM · Antes del ejercicio</div></div>
+        <button class="toggle on" id="tog-peso" onclick="toggleNotif('peso',this)"></button>
+      </div>
+    </div>
+    <button class="notif-request-btn" id="notif-request-btn" onclick="requestNotifPermission()">ACTIVAR NOTIFICACIONES</button>
+  </div>
+
+  <div class="card" style="margin-top:4px">
+    <div class="card-title">💡 Cómo funcionan</div>
+    <div style="font-size:13px;color:var(--muted);line-height:1.8">
+      Las notificaciones se programan localmente en tu teléfono. No necesitás internet.<br><br>
+      Para que funcionen con la app cerrada, <strong style="color:var(--text)">instalá PlanFit</strong> desde las instrucciones en la pantalla de inicio y asegurate de que las notificaciones estén permitidas en Configuración → Apps → PlanFit.
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-btn active" id="nav-home" onclick="goPage('home')"><span class="nav-icon">🏠</span>Inicio</button>
+  <button class="nav-btn" id="nav-rutina" onclick="goPage('rutina')"><span class="nav-icon">💪</span>Rutina</button>
+  <button class="nav-btn" id="nav-peso" onclick="goPage('peso')"><span class="nav-icon">⚖️</span>Peso</button>
+  <button class="nav-btn" id="nav-horario" onclick="goPage('horario')"><span class="nav-icon">📅</span>Horario</button>
+  <button class="nav-btn" id="nav-notif" onclick="goPage('notif')"><span class="nav-icon">🔔</span>Alertas</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const START = new Date(2026, 5, 8);
+const GOAL  = new Date(2026, 8, 3);
+
+const EXERCISES = {
+  fase1: [
+    {name:'Sentadillas', detail:'3 series × 15 reps', type:'fuerza'},
+    {name:'Flexiones', detail:'3 series × 10 reps (rodillas si es necesario)', type:'fuerza'},
+    {name:'Zancadas alternadas', detail:'3 series × 10 por pierna', type:'fuerza'},
+    {name:'Plancha', detail:'3 series × 20 segundos', type:'core'},
+    {name:'Jumping jacks', detail:'3 series × 30 reps', type:'cardio'},
+    {name:'Abdominales básicos', detail:'3 series × 15 reps', type:'core'},
+  ],
+  fase2: [
+    {name:'Sentadillas con salto', detail:'4 series × 15 reps', type:'fuerza'},
+    {name:'Flexiones completas', detail:'4 series × 12 reps', type:'fuerza'},
+    {name:'Zancadas con salto', detail:'3 series × 12 por pierna', type:'fuerza'},
+    {name:'Mountain climbers', detail:'3 series × 30 segundos', type:'cardio'},
+    {name:'Plancha', detail:'3 series × 40 segundos', type:'core'},
+    {name:'Burpees', detail:'3 series × 10 reps', type:'cardio'},
+    {name:'Abdominales bicicleta', detail:'3 series × 20 reps', type:'core'},
+    {name:'Sentadillas sumo', detail:'3 series × 15 reps', type:'fuerza'},
+  ],
+  fase3: [
+    {name:'Burpees', detail:'4 series × 12 reps', type:'cardio'},
+    {name:'Flexiones con palmada', detail:'4 series × 10 reps', type:'fuerza'},
+    {name:'Sentadillas con salto', detail:'4 series × 20 reps', type:'fuerza'},
+    {name:'Mountain climbers rápidos', detail:'4 series × 45 segundos', type:'cardio'},
+    {name:'Plancha lateral', detail:'3 series × 30 seg cada lado', type:'core'},
+    {name:'Zancadas con salto alternas', detail:'3 series × 15 por pierna', type:'fuerza'},
+    {name:'Abdominales bicicleta', detail:'3 series × 30 reps', type:'core'},
+    {name:'Saltos en cuclillas', detail:'3 series × 15 reps', type:'cardio'},
+    {name:'Superman (boca abajo)', detail:'3 series × 15 reps', type:'core'},
+  ],
+  fase4: [
+    {name:'Burpees con salto alto', detail:'5 series × 12 reps', type:'cardio'},
+    {name:'Flexiones diamante', detail:'4 series × 12 reps', type:'fuerza'},
+    {name:'Sentadillas pistola (asistida)', detail:'3 series × 8 por pierna', type:'fuerza'},
+    {name:'Mountain climbers explosivos', detail:'4 series × 60 segundos', type:'cardio'},
+    {name:'Plancha con toque de hombro', detail:'4 series × 40 segundos', type:'core'},
+    {name:'Zancadas con salto', detail:'4 series × 20 por pierna', type:'fuerza'},
+    {name:'Abdominales V-up', detail:'4 series × 15 reps', type:'core'},
+    {name:'Burpees finales', detail:'3 series × 10 reps', type:'cardio'},
+  ],
+  cardio: [
+    {name:'🚶 Caminata rápida al aire libre', detail:'40 min · intensidad moderada', type:'cardio'},
+    {name:'🏃 Trote suave continuo', detail:'30 min · baja-moderada', type:'cardio'},
+    {name:'⬆️ Jumping jacks + marcha en el lugar', detail:'40 min · moderada', type:'cardio'},
+    {name:'🚴 Bicicleta', detail:'40 min · moderada (si tenés acceso)', type:'cardio'},
+  ]
+};
+
+const TIPS = [
+  {icon:'💧', title:'Hidratación', body:'Tomá 2–3 litros de agua hoy. Empezá con agua con limón apenas te levantés.'},
+  {icon:'🥦', title:'Verduras en la cena', body:'Esta noche sin carbohidratos: brócoli, espinaca o zucchini al vapor o salteado.'},
+  {icon:'😴', title:'Ciclo de sueño', body:'Respetá tus 8 horas según el día. Sin pantallas 1 hora antes de dormir.'},
+  {icon:'💪', title:'Progresión', body:'Si el ejercicio se siente fácil, agregá una repetición más por serie. Siempre avanzando.'},
+  {icon:'🍳', title:'Proteína', body:'Asegurate de tener proteína en cada comida: huevo, pollo, atún o legumbres.'},
+  {icon:'📊', title:'Seguimiento', body:'¿Anotaste tu peso esta semana? La consistencia en el registro te ayuda a ver el progreso real.'},
+  {icon:'🚫', title:'Sin azúcar', body:'Evitá cualquier refresco o jugo azucarado hoy. Solo agua, té o café sin azúcar.'},
+];
+
+function load(key, def) {
+  try { const v = localStorage.getItem('pf_'+key); return v ? JSON.parse(v) : def; } catch(e) { return def; }
+}
+function save(key, val) {
+  try { localStorage.setItem('pf_'+key, JSON.stringify(val)); } catch(e) {}
+}
+
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('nav-'+id).classList.add('active');
+  if (id === 'peso') renderWeightChart();
+  if (id === 'horario') autoSelectDay();
+}
+
+function daysBetween(a, b) { return Math.floor((b - a) / 86400000); }
+function currentWeek() {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const start = new Date(START); start.setHours(0,0,0,0);
+  const diff = daysBetween(start, today);
+  if (diff < 0) return 0;
+  return Math.min(Math.floor(diff / 7) + 1, 13);
+}
+function getPhase(week) {
+  if (week <= 2) return 'Fase 1 — Adaptación';
+  if (week <= 7) return 'Fase 2 — Progresión';
+  if (week <= 11) return 'Fase 3 — Intensificación';
+  return 'Fase 4 — Definición Final';
+}
+
+const DAY_NAMES = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const DAY_NAMES_SHORT = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+function getTodayInfo() {
+  const today = new Date();
+  const dow = today.getDay();
+  const week = currentWeek();
+  if (dow === 0) return {icon:'😴', text:'Descanso total. Recargá energía.', hasWorkout:false};
+  if (dow === 6) return {icon:'🚶', text:'Actividad libre 45–60 min. Disfrutalo.', hasWorkout:true, type:'libre'};
+  if (dow === 1) return {icon:'💪', text:'Fuerza + cardio 6:10am, luego a estudiar.', hasWorkout:true, type:'fuerza'};
+  if (dow === 2) return {icon:'🏃', text:'Cardio suave 35–40 min a las 4:00pm. Dormís a las 11pm.', hasWorkout:true, type:'cardio'};
+  if (dow === 3) return {icon:'💪', text:'Fuerza + cardio 6:10am.', hasWorkout:true, type:'fuerza'};
+  if (dow === 4) return {icon:'💪', text:'Fuerza + cardio 7:30am. Dormís a las 11pm.', hasWorkout:true, type:'fuerza'};
+  if (dow === 5) return {icon:'💪', text:'Fuerza + cardio 7:30am. ¡Pesate hoy! Dormís a las 11pm.', hasWorkout:true, type:'fuerza'};
+  return {icon:'📆', text:'Seguí el plan.', hasWorkout:false};
+}
+
+function initHome() {
+  const today = new Date();
+  const daysLeft = Math.max(0, daysBetween(today, GOAL));
+  document.getElementById('days-left').textContent = daysLeft;
+  const dow = today.getDay();
+  document.getElementById('today-day-name').textContent = DAY_NAMES[dow];
+  const info = getTodayInfo();
+  document.getElementById('today-icon').textContent = info.icon;
+  document.getElementById('today-text').textContent = info.text;
+  const week = currentWeek();
+  document.getElementById('today-phase').textContent = week > 0 ? `Semana ${week} de 13 · ${getPhase(week)}` : 'El plan empieza el 8 de junio';
+  document.getElementById('stat-semana').textContent = week > 0 ? week : '—';
+  const sessions = load('sessions', []);
+  document.getElementById('stat-sesiones').textContent = sessions.length;
+  const weights = load('weights', []);
+  const lastWeight = weights.length ? weights[weights.length-1].kg : '87.6';
+  document.getElementById('stat-peso-actual').textContent = lastWeight;
+  const pct = Math.min(Math.round((week-1)/13*100), 100);
+  document.getElementById('prog-week').textContent = week;
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-bar').style.width = pct + '%';
+  if (info.hasWorkout) {
+    document.getElementById('workout-today-card').style.display = 'block';
+    const phase = week <= 2 ? 'fase1' : week <= 7 ? 'fase2' : week <= 11 ? 'fase3' : 'fase4';
+    document.getElementById('workout-today-summary').textContent =
+      `${getPhase(week)} · ${EXERCISES[dow===2?'cardio':phase].length} ejercicios`;
+    const todayKey = today.toISOString().slice(0,10);
+    const done = sessions.includes(todayKey);
+    const btn = document.getElementById('done-btn');
+    btn.textContent = done ? '✅ COMPLETADO HOY' : 'MARCAR COMO COMPLETADO';
+    btn.className = 'done-btn' + (done ? ' completed' : '');
+  }
+  const tipIdx = today.getDate() % TIPS.length;
+  const tip = TIPS[tipIdx];
+  document.getElementById('tip-icon').textContent = tip.icon;
+  document.getElementById('tip-title').textContent = tip.title;
+  document.getElementById('tip-body').textContent = tip.body;
+}
+
+function toggleDone() {
+  const today = new Date().toISOString().slice(0,10);
+  let sessions = load('sessions', []);
+  const idx = sessions.indexOf(today);
+  if (idx === -1) { sessions.push(today); showToast('💪 ¡Entrenamiento completado!'); }
+  else { sessions.splice(idx, 1); showToast('Desmarcado'); }
+  save('sessions', sessions);
+  initHome();
+  renderMiniCalendar();
+}
+
+function buildExerciseLists() {
+  Object.keys(EXERCISES).forEach(phase => {
+    const list = document.getElementById('list-' + phase);
+    if (!list) return;
+    EXERCISES[phase].forEach((ex, i) => {
+      const item = document.createElement('div');
+      const key = `ex_${phase}_${i}`;
+      const done = load(key, false);
+      item.className = 'exercise-item' + (done ? ' done' : '');
+      item.innerHTML = `
+        <div class="ex-info">
+          <div class="ex-name">${ex.name}</div>
+          <div class="ex-detail">${ex.detail}</div>
+        </div>
+        <span class="ex-badge ${ex.type}">${ex.type}</span>
+        <span class="ex-check">${done ? '✅' : '⬜'}</span>
+      `;
+      item.onclick = () => {
+        const isDone = load(key, false);
+        save(key, !isDone);
+        item.className = 'exercise-item' + (!isDone ? ' done' : '');
+        item.querySelector('.ex-check').textContent = !isDone ? '✅' : '⬜';
+        if (!isDone) showToast('¡Ejercicio completado!');
+      };
+      list.appendChild(item);
+    });
+  });
+}
+
+function showRutina(id, btn) {
+  document.querySelectorAll('.rutina-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.phase-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('rutina-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function saveWeight() {
+  const val = parseFloat(document.getElementById('weight-input').value);
+  if (!val || val < 30 || val > 250) { showToast('⚠️ Ingresá un peso válido'); return; }
+  const weights = load('weights', []);
+  const today = new Date().toISOString().slice(0,10);
+  weights.push({date: today, kg: val});
+  save('weights', weights);
+  document.getElementById('weight-input').value = '';
+  renderWeightHistory();
+  renderWeightChart();
+  initHome();
+  showToast('✅ Peso guardado: ' + val + ' kg');
+}
+
+function renderWeightHistory() {
+  const weights = load('weights', []);
+  const container = document.getElementById('weight-history-list');
+  if (!weights.length) {
+    container.innerHTML = '<div style="color:var(--muted);font-size:13px;padding:12px 0">Aún no hay registros.</div>';
+    return;
+  }
+  container.innerHTML = '';
+  [...weights].reverse().forEach((w, i, arr) => {
+    const prev = arr[i+1];
+    const diff = prev ? (w.kg - prev.kg).toFixed(1) : null;
+    const diffClass = diff < 0 ? 'down' : 'up';
+    const diffText = diff !== null ? (diff > 0 ? '+' + diff : diff) + ' kg' : 'inicial';
+    const date = new Date(w.date + 'T12:00:00');
+    const dateStr = date.toLocaleDateString('es', {day:'numeric', month:'short', year:'numeric'});
+    const el = document.createElement('div');
+    el.className = 'weight-entry';
+    el.innerHTML = `
+      <div><div class="weight-entry-date">${dateStr}</div><div class="weight-entry-diff ${diffClass}">${diffText}</div></div>
+      <div class="weight-entry-kg">${w.kg} kg</div>
+    `;
+    container.appendChild(el);
+  });
+}
+
+function renderWeightChart() {
+  const canvas = document.getElementById('weight-chart');
+  const ctx = canvas.getContext('2d');
+  const weights = load('weights', [{date:'2026-06-08', kg:87.6}]);
+  const W = canvas.offsetWidth; const H = canvas.offsetHeight;
+  canvas.width = W * devicePixelRatio; canvas.height = H * devicePixelRatio;
+  ctx.scale(devicePixelRatio, devicePixelRatio);
+  ctx.clearRect(0,0,W,H);
+  const pad = {t:10, r:10, b:30, l:40};
+  const pw = W - pad.l - pad.r; const ph = H - pad.t - pad.b;
+  const kgs = weights.map(w=>w.kg);
+  const minK = Math.min(...kgs, 75) - 1;
+  const maxK = Math.max(...kgs, 88) + 1;
+  ctx.strokeStyle = 'rgba(255,107,53,0.3)'; ctx.setLineDash([4,4]); ctx.lineWidth = 1;
+  const goalY = pad.t + ph - ((78 - minK)/(maxK-minK))*ph;
+  ctx.beginPath(); ctx.moveTo(pad.l, goalY); ctx.lineTo(pad.l+pw, goalY); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle = 'rgba(255,107,53,0.6)'; ctx.font = '9px DM Sans';
+  ctx.fillText('Meta 78kg', pad.l+4, goalY-3);
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)'; ctx.lineWidth = 1;
+  for (let i=0; i<=4; i++) {
+    const y = pad.t + (ph/4)*i;
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(pad.l+pw, y); ctx.stroke();
+    const kg = maxK - ((maxK-minK)/4)*i;
+    ctx.fillStyle = 'rgba(107,107,122,0.8)'; ctx.font = '9px DM Sans';
+    ctx.textAlign = 'right'; ctx.fillText(kg.toFixed(0), pad.l-4, y+3);
+  }
+  if (weights.length < 2) {
+    ctx.fillStyle = 'rgba(107,107,122,0.5)'; ctx.font = '12px DM Sans'; ctx.textAlign = 'center';
+    ctx.fillText('Registrá más pesajes para ver el gráfico', pad.l+pw/2, pad.t+ph/2);
+    return;
+  }
+  const pts = weights.map((w,i) => ({
+    x: pad.l + (i/(weights.length-1))*pw,
+    y: pad.t + ph - ((w.kg-minK)/(maxK-minK))*ph
+  }));
+  const grad = ctx.createLinearGradient(0, pad.t, 0, pad.t+ph);
+  grad.addColorStop(0, 'rgba(232,255,74,0.2)'); grad.addColorStop(1, 'rgba(232,255,74,0)');
+  ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+  pts.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+  ctx.lineTo(pts[pts.length-1].x, pad.t+ph); ctx.lineTo(pts[0].x, pad.t+ph);
+  ctx.closePath(); ctx.fillStyle = grad; ctx.fill();
+  ctx.strokeStyle = '#e8ff4a'; ctx.lineWidth = 2; ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+  pts.slice(1).forEach(p => ctx.lineTo(p.x, p.y)); ctx.stroke();
+  pts.forEach(p => {
+    ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI*2);
+    ctx.fillStyle = '#e8ff4a'; ctx.fill();
+    ctx.strokeStyle = '#0d0d0f'; ctx.lineWidth = 2; ctx.stroke();
+  });
+}
+
+function showDay(id, btn) {
+  document.querySelectorAll('.schedule-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.day-chip').forEach(b => b.classList.remove('active'));
+  document.getElementById('sch-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function autoSelectDay() {
+  const dow = new Date().getDay();
+  // 0=Dom,1=Lun,2=Mar,3=Mié,4=Jue,5=Vie,6=Sáb
+  const map = {1:'lun', 2:'mar', 3:'mie', 4:'jue', 5:'vie', 6:'sab', 0:'dom'};
+  const id = map[dow];
+  document.querySelectorAll('.schedule-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.day-chip').forEach(b => b.classList.remove('active'));
+  document.getElementById('sch-'+id).classList.add('active');
+  document.querySelectorAll('.day-chip').forEach(b => {
+    if (b.getAttribute('onclick').includes("'"+id+"'")) b.classList.add('active');
+  });
+}
+
+function getDayCalInfo(week, dow) {
+  const isAdapt = week <= 2;
+  if (dow === 6) return {cls:'cal-type-descanso', icon:'😴', text:'Desc'};
+  if (dow === 5) return {cls:'cal-type-libre', icon:'🚶', text:'Libre'};
+  if (isAdapt) {
+    if (dow===0) return {cls:'cal-type-ef', icon:'💪', text:'Est+F'};
+    if (dow===1) return {cls:'cal-type-ec', icon:'🎓', text:'Est+C'};
+    if (dow===2) return {cls:'cal-type-fuerza', icon:'💪', text:'Fuerza'};
+    if (dow===3) return {cls:'cal-type-estudia', icon:'🎓', text:'Est'};
+    if (dow===4) return {cls:'cal-type-fuerza', icon:'💪', text:'Fuerza'};
+  } else {
+    if (dow===0) return {cls:'cal-type-ef', icon:'💪', text:'Est+F'};
+    if (dow===1) return {cls:'cal-type-ec', icon:'🏃', text:'Est+C'};
+    if (dow===2) return {cls:'cal-type-fuerza', icon:'💪', text:'Fuerza'};
+    if (dow===3) return {cls:'cal-type-ef', icon:'💪', text:'Est+F'};
+    if (dow===4) return {cls:'cal-type-fuerza', icon:'💪', text:'Fuerza'};
+  }
+}
+
+function renderMiniCalendar() {
+  const container = document.getElementById('mini-calendar');
+  container.innerHTML = '';
+  const sessions = load('sessions', []);
+  const phases = {1:'FASE 1 · Adaptación (Sem 1–2)', 3:'FASE 2 · Progresión (Sem 3–7)', 8:'FASE 3 · Intensificación (Sem 8–11)', 12:'FASE 4 · Definición (Sem 12–13)'};
+  const hdr = document.createElement('div');
+  hdr.className = 'cal-week-row';
+  hdr.innerHTML = '<div></div>' + DAY_NAMES_SHORT.slice(1).concat(DAY_NAMES_SHORT[0]).map(d => `<div class="cal-day-header">${d}</div>`).join('');
+  container.appendChild(hdr);
+  let cur = new Date(START);
+  for (let w=1; w<=13; w++) {
+    if (phases[w]) {
+      const sep = document.createElement('div');
+      sep.className = 'phase-separator';
+      sep.innerHTML = `<span class="phase-badge">${phases[w]}</span>`;
+      container.appendChild(sep);
+    }
+    const row = document.createElement('div');
+    row.className = 'cal-week-row';
+    const wn = document.createElement('div');
+    wn.className = 'cal-week-num'; wn.textContent = w;
+    row.appendChild(wn);
+    for (let d=0; d<7; d++) {
+      const dd = new Date(cur); dd.setDate(cur.getDate() + d);
+      const isGoal = dd.getMonth()===8 && dd.getDate()===3;
+      const dateStr = dd.toISOString().slice(0,10);
+      const isDone = sessions.includes(dateStr);
+      const cell = document.createElement('div');
+      cell.className = 'cal-day ';
+      if (isGoal) {
+        cell.className += 'cal-type-meta';
+        cell.innerHTML = `<span class="cal-day-num">${dd.getDate()}</span><span class="cal-day-icon">🏆</span><span>META</span>`;
+      } else {
+        const info = getDayCalInfo(w, d);
+        cell.className += info.cls;
+        cell.innerHTML = `<span class="cal-day-num">${dd.getDate()}</span><span class="cal-day-icon">${info.icon}</span>` + (isDone ? '<span class="cal-done-dot"></span>' : `<span style="font-size:6px">${info.text}</span>`);
+      }
+      row.appendChild(cell);
+    }
+    container.appendChild(row);
+    cur.setDate(cur.getDate() + 7);
+  }
+}
+
+const NOTIF_SETTINGS = {
+  wakeup:    {time:'05:47', msg:'⏰ Buenos días Manuel! 5:47am — hora de levantarse 💧'},
+  wakeup2:   {time:'07:00', msg:'⏰ Buenos días! 7:00am — levantate, tomá agua con limón 💧'},
+  ejercicio: {time:'06:10', msg:'💪 Hora de entrenar! 6:10am — a darle con todo 🔥'},
+  ejercicio2:{time:'07:30', msg:'💪 Hora de entrenar! 7:30am — fuerza + cardio 🔥'},
+  cardio:    {time:'16:00', msg:'🏃 4:00pm — cardio suave, 35–40 min. ¡Ya descansaste!'},
+  cena:      {time:'19:00', msg:'🌙 Hora de cenar — sin carbohidratos simples esta noche'},
+  pantallas: {time:'21:00', msg:'📵 9:00pm — apagá el celular. Tu sueño es parte del plan'},
+  pantallas2:{time:'22:00', msg:'📵 10:00pm — apagá el celular. A dormir en una hora.'},
+  sleep:     {time:'21:47', msg:'😴 9:47pm — hora de dormir para llegar a 8 horas exactas'},
+  sleep2:    {time:'23:00', msg:'😴 11:00pm — hora de dormir. 8 horas hasta las 7am.'},
+  peso:      {time:'07:10', msg:'⚖️ Viernes: pesate en ayunas antes del ejercicio 📊'},
+};
+
+function checkNotifPermission() {
+  const bar = document.getElementById('notif-status-bar');
+  const btn = document.getElementById('notif-request-btn');
+  if (!('Notification' in window)) {
+    bar.className = 'notif-status denied'; bar.textContent = '⚠️ Tu navegador no soporta notificaciones. Instalá la app para activarlas.'; btn.style.display='none'; return;
+  }
+  if (Notification.permission === 'granted') {
+    bar.className = 'notif-status granted'; bar.textContent = '✅ Notificaciones activadas'; btn.style.display='none';
+  } else if (Notification.permission === 'denied') {
+    bar.className = 'notif-status denied'; bar.textContent = '❌ Notificaciones bloqueadas. Habilitá en Configuración → Apps.'; btn.style.display='none';
+  } else {
+    bar.className = 'notif-status default'; bar.textContent = '🔔 Las notificaciones no están activadas aún.'; btn.style.display='block';
+  }
+}
+
+function requestNotifPermission() {
+  if (!('Notification' in window)) { showToast('⚠️ No soportado en este navegador'); return; }
+  Notification.requestPermission().then(p => {
+    checkNotifPermission();
+    if (p === 'granted') { showToast('✅ ¡Notificaciones activadas!'); scheduleAllNotifications(); }
+    else showToast('❌ Permiso denegado');
+  });
+}
+
+function toggleNotif(key, btn) {
+  btn.classList.toggle('on');
+  const prefs = load('notif_prefs', {});
+  prefs[key] = btn.classList.contains('on');
+  save('notif_prefs', prefs);
+  if (Notification.permission === 'granted') scheduleAllNotifications();
+}
+
+function scheduleAllNotifications() {
+  if (Notification.permission !== 'granted') return;
+  const prefs = load('notif_prefs', {});
+  Object.keys(NOTIF_SETTINGS).forEach(key => {
+    if (prefs[key] === false) return;
+    const cfg = NOTIF_SETTINGS[key];
+    const [h,m] = cfg.time.split(':').map(Number);
+    const now = new Date();
+    const target = new Date(); target.setHours(h,m,0,0);
+    if (target <= now) target.setDate(target.getDate()+1);
+    const delay = target - now;
+    if (delay < 86400000) {
+      setTimeout(() => {
+        if (Notification.permission === 'granted')
+          new Notification('PlanFit 💪', {body: cfg.msg});
+      }, delay);
+    }
+  });
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); deferredPrompt = e;
+  document.getElementById('install-banner').style.display = 'flex';
+});
+document.getElementById('install-btn').addEventListener('click', () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(r => {
+    if (r.outcome === 'accepted') { document.getElementById('install-banner').style.display = 'none'; showToast('✅ ¡PlanFit instalada!'); }
+    deferredPrompt = null;
+  });
+});
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'planfit-v2';
+    self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./']))); self.skipWaiting(); });
+    self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });
+    self.addEventListener('fetch', e => { e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(() => caches.match('./'))));});
+  `;
+  const swBlob = new Blob([swCode], {type:'application/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
+}
+
+buildExerciseLists();
+initHome();
+renderWeightHistory();
+renderMiniCalendar();
+checkNotifPermission();
+scheduleAllNotifications();
+
+const prefs = load('notif_prefs', {});
+Object.keys(prefs).forEach(key => {
+  const btn = document.getElementById('tog-'+key);
+  if (!btn) return;
+  if (prefs[key] === false) btn.classList.remove('on');
+  else btn.classList.add('on');
+});
+</script>
+</body>
+</html>
